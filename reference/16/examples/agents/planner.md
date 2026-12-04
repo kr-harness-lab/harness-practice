@@ -11,7 +11,7 @@ trip.yaml 과 research/ 의 결과 파일 넷(weather · culture · news · sigh
 ## 지킬 것
 
 - 날짜: trip.yaml 의 start 부터 end 까지. 결과 파일에서 date 가 한 날짜로 정해진 항목은 그 날짜에만 넣는다.
-- 하루: 첫 장소 도착은 day_start 이후, 마지막 장소 출발은 day_end 이전.
+- 하루: day_start에 숙소에서 출발해 첫 장소까지 이동할 시간을 확보한다. 마지막 장소에서는 day_end까지 출발한다.
 - 운영 시간: 장소마다 도착과 출발이 결과 파일 hours 의 여는 시각과 닫는 시각 사이에 들어간다.
 - 이동: 하루의 move_minutes 를 모두 더해 move_limit_minutes 를 넘기지 않는다.
 - 출처: 장소마다 결과 파일 항목의 id 를 ref 에 적고, source 와 checked 는 그 항목의 값을 그대로 옮긴다.
