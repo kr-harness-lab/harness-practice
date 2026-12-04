@@ -65,7 +65,7 @@ def check():
         raise RuntimeError(f"projects/blog 에서 실행합니다 — 여기는 {BLOG} 입니다")
     own_repo()
     branch = run("git", "branch", "--show-current")
-    if branch != "main":                           # 새 branch 는 main 에서 갈라야 다른 실습의 커밋이 PR 에 끼지 않는다
+    if branch != "main":                           # 다른 실습의 커밋이 PR 에 끼지 않게
         raise RuntimeError(f"지금 branch 가 main 이 아닙니다({branch or '없음'}) — git switch main 으로 돌아옵니다")
     staged = run("git", "diff", "--cached", "--name-only")
     if staged:                                     # 그대로 두면 승인 커밋에 섞인다

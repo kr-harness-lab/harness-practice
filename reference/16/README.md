@@ -1,7 +1,7 @@
 # projects/trip — 일정을 짜고, 검사하고, 내가 고르는 여행 계획
 
 프로젝트 3 여행 계획의 일정을 짜는 상태입니다. 조사 subagent 넷이 남긴 `research/*.json` 과 `trip.yaml` 을 일정 subagent(planner)가 읽어 날짜별 일정 안을 두세 개 `plans/<번호>.json` 에 짭니다. `constraints.py` 가 안마다 날짜 · 운영 시간 · 하루 이동 한도 · 출처를 코드로 확인하고, 거부된 안은 이유와 함께 exit code 1 로 돌려보냅니다. 거부가 없으면 안마다의 판정을 고를 칸 `choices.md` 에 쓰고, 그중 하나를 골라 `choose.py <번호>` 로 `plan.json` 을 확정합니다.
-작업은 저장소 안의 `projects/trip` 한 폴더에서 이어 합니다. `reference/15` · `reference/16` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 강사 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
+작업은 저장소 안의 `projects/trip` 한 폴더에서 이어 합니다. `reference/15` · `reference/16` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 실습 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -28,7 +28,7 @@
 
 ## 이 차시 파일 가져오기
 
-작업은 앞 차시와 같은 `projects/trip` 에서 이어 합니다. 이번 차시에 더해지거나 바뀐 강사 파일만 `reference/16` 에서 가져옵니다.
+작업은 앞 차시와 같은 `projects/trip` 에서 이어 합니다. 이번 차시에 더해지거나 바뀐 실습 파일만 `reference/16` 에서 가져옵니다.
 
 ```bash
 cd ~/harness-practice/projects/trip

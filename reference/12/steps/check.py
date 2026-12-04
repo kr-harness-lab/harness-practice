@@ -154,7 +154,7 @@ def main(draft_path, sources_path):
         print(f"거부 — {line}")
     if why:
         return 1
-    if not news:                                   # 가져온 원문을 모두 뺐다 — 거부해서 소식을 짜내게 하지 않는다
+    if not news:                                   # 가져온 원문을 모두 뺐다
         print(f"올릴 글 없음 — 가져온 원문 {len(left)}건을 모두 뺐습니다")
         return 4
     print(f"통과 — 블로그 검사 · 소식 {len(news)} · 주장 {len(claims)} · 뺀 소식 {len(left)}")

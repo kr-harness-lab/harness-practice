@@ -1,7 +1,7 @@
 # projects/ledger — 영수증을 넣으면 한 줄씩 쌓이는 가계부
 
 프로젝트 2 가계부의 시작 상태입니다. 영수증 사진이나 파일을 `inbox/` 폴더에 넣으면, `watch.py` 가 새 파일을 찾아 runner 를 실행합니다. runner 는 Claude 에게 영수증을 읽게 하고(ledger-rules skill 의 기준대로), 기록하기 전에 `ledger.py` 로 형식을 검사합니다. 통과한 영수증만 Excel 가계부 `ledger.xlsx` 에 한 줄 더해지고, 나머지는 이유와 함께 `review/` 로 갑니다.
-작업은 저장소 안의 `projects/ledger` 한 폴더에서 이어 합니다. `reference/13` · `reference/14` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 강사 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
+작업은 저장소 안의 `projects/ledger` 한 폴더에서 이어 합니다. `reference/13` · `reference/14` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 실습 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
 
 | 파일 | 하는 일 |
 |---|---|

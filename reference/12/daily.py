@@ -8,11 +8,11 @@
    PR 은 origin 의 저장소(<내 아이디>/<저장소>)에서만 찾는다 — 승인 단계가 PR 을 여는 곳과 같다(steps/approve.py 의 BRANCH · own_repo)
    건너뜀 한 줄만 남기고 exit code 0. 확인하지 못하면(인터넷 · gh 로그인) 실행하지 않고 exit code 1
 3. runner.py 를 부른다. 환경 변수로 RUN_ID(승인 단계가 쓰는 날짜)와 RUN_LOG(hook 이 기록을 남길 파일)를 넘긴다
-4. runner 가 끝나면 단계마다 한 줄(언제 · 몇 번째 · 결과 · exit code)과 끝 한 줄을 더한다
-5. PR 을 연 날은 운영 기록을 blog/draft/<run ID> branch 에 커밋해 push 한다. 그 밖의 날은 이 컴퓨터에만 남는다
-6. steps/audit.py 로 빠진 기록이 없는지 보고, 운영 기록 전체를 화면에 찍는다 — GitHub Actions 의 실행 기록에 남는다
+4. runner가 끝나면 시도마다 step 한 줄을 추가하고, 끝에 end 한 줄을 남긴다.
+5. steps/audit.py로 기록을 점검하고 파일 전체를 출력한다. Actions에서는 이 출력을 실행 로그에서 볼 수 있다.
+6. PR을 열었으면 기록을 blog/draft/<run ID> branch에 커밋하고 push한다.
 projects/blog 에서 실행한다(GitHub Actions 는 workflow 의 working-directory 로). runner 는 고치지 않는다. 단계가 시작한 시각은 runner 가 찍는 「[단계] N번째 실행」 줄을 읽어 잰다.
-exit code — 0: 건너뜀 · 끝 · PR 을 열었다 · 1: 그 밖 모두(사람이 볼 일 — GitHub Actions 는 실패로 표시하고 알린다)
+exit code — runner 정상 종료 또는 PR 생성 뒤 필요한 점검·저장까지 완료: 0 · 실행 실패: 1
 """
 import argparse
 import json
@@ -109,7 +109,7 @@ def main():
         write(log, t="end", at=now(), result="stopped", why=f"그날 실행했는지 확인하지 못했습니다 — {e}")
         print(f"멈춤 — 그날 실행했는지 확인하지 못했습니다: {e}")
         return finish(log, 1)
-    if why and a.answer:                          # 저장해 둔 응답으로 하는 시험 — PR 을 열지 않으니 알리기만 하고 계속한다
+    if why and a.answer:                          # 시험할 때는 알리고 계속한다
         print(f"시험 실행이라 건너뛰지 않습니다 — {why}")
     elif why:
         write(log, t="skip", at=now(), run_id=run_id, trigger=trigger, why=why)
@@ -121,7 +121,7 @@ def main():
     cmd = [sys.executable, "runner.py", a.graph] + (["--answer", a.answer] if a.answer else [])
     started = {}
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, encoding="utf-8", env=env)
-    for out in proc.stdout:                       # ② runner 의 출력을 그대로 보이며 단계 시작 시각을 잰다
+    for out in proc.stdout:                       # ② 출력을 보이며 단계 시작 시각을 잰다
         print(out, end="", flush=True)
         m = STARTED.match(out)
         if m:

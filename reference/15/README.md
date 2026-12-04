@@ -1,7 +1,7 @@
 # projects/trip — 조사를 subagent 넷에게 나눠 맡기는 여행 계획
 
 프로젝트 3 여행 계획의 시작 상태입니다. `trip.yaml` 에 도시 · 날짜 · 내 이동 한도를 적고, Claude Code 의 본 세션이 날씨 · 문화 · 뉴스 · 명소 subagent 넷을 차례로 부르면, 넷이 각자 웹에서 조사한 결과를 `research/<이름>.json` 에 남깁니다. 경로 hook 이 쓰기를 `research/` 안의 `.json` 으로 좁히고(어느 subagent 가 어느 파일을 쓰는지는 가리지 않습니다), 불릴 때마다 누가 어느 파일을 썼는지 `hook-log.jsonl` 에 한 줄 남깁니다.
-작업은 저장소 안의 `projects/trip` 한 폴더에서 이어 합니다. `reference/15` · `reference/16` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 강사 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
+작업은 저장소 안의 `projects/trip` 한 폴더에서 이어 합니다. `reference/15` · `reference/16` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 실습 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -30,11 +30,10 @@
 
 ```bash
 cd ~/harness-practice/projects/trip
-mkdir -p .claude/agents
-cp examples/agents/*.md .claude/agents/
-cp examples/settings.json .claude/settings.json
-uv sync
+uv run python ../../tools/advance.py trip 15
 ```
+
+`advance.py` 는 날씨 · 문화 · 뉴스 · 명소 담당의 정의 파일을 `.claude/agents/` 에, 경로 hook 을 연결하는 설정을 `.claude/settings.json` 에 놓습니다. `uv run` 은 필요한 Python 환경을 준비한 뒤 스크립트를 실행하므로, 처음 실행하면 `.venv` 를 만드는 메시지가 보입니다.
 
 `trip.yaml` 의 도시 · 날짜 · 이동 한도를 내 여행으로 고칩니다. 내 저장소는 공개 저장소의 fork 라서 Git 에 올린 것은 누구나 봅니다. 날짜처럼 알리고 싶지 않은 것은 `trip.yaml` 을 커밋하지 않습니다.
 
@@ -43,7 +42,7 @@ uv sync
 ```bash
 uv run python .claude/hooks/protect.py < fixtures/hook/write-weather.json   # 허용 — exit code 0
 uv run python .claude/hooks/protect.py < fixtures/hook/write-trip.json      # 막음 — exit code 2
-rm hook-log.jsonl                                                           # 시험한 기록 지우기
+rm hook-log.jsonl                                                           # 방금 시험한 기록만 들어 있을 때 지우기
 claude -p "weather · culture · news · sights subagent 를 차례로 불러 각자 결과 파일을 남기게 하세요. 직접 조사하지 마세요. 넷이 끝나면 research/ 의 결과 파일 넷을 읽고, 파일마다 항목 수와 「모름」 인 항목 수를 알려 주세요." --allowedTools "Agent,WebSearch,WebFetch,Write"
 cat hook-log.jsonl                                                          # 누가 어느 파일을 썼나
 ```

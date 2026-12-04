@@ -8,11 +8,12 @@ name: blog-daily
 on:
   schedule:
     - cron: "0 22 * * *"        # 분 시 일 월 요일 — 매일 UTC 22:00 = 한국 다음 날 07:00
-  workflow_dispatch:             # Actions 화면의 Run workflow 버튼이나 gh workflow run 으로 손으로 실행
+  workflow_dispatch:             # Run workflow 버튼이나 gh workflow run 으로 손으로 실행
 
 concurrency:
   group: blog-daily              # lock — 이 workflow 는 한 번에 하나만 실행한다
-  cancel-in-progress: false      # 실행 중인 것은 끊지 않는다. 기다릴 수 있는 실행은 하나 — 하나 더 오면 기다리던 것이 취소된다
+  # 기다릴 수 있는 실행은 하나 — 하나 더 오면 기다리던 것이 취소된다
+  cancel-in-progress: false      # 실행 중인 것은 끊지 않는다
 
 permissions:
   contents: write                # draft branch 를 push 한다
@@ -26,7 +27,7 @@ jobs:
       TZ: Asia/Seoul             # run ID 를 한국 날짜로 — UTC 22시는 UTC 로는 아직 전날이다
     defaults:
       run:
-        working-directory: projects/blog   # 블로그 폴더 — checkout 과 git 설정은 저장소 전체에 걸린다
+        working-directory: projects/blog   # 블로그 폴더 — git 설정은 저장소 전체에 걸린다
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.3
@@ -40,6 +41,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: 오늘 실행
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # 로그인 대신 — 내 구독 계정의 토큰
-          GH_TOKEN: ${{ github.token }}                                      # gh 가 PR 을 열 때 쓰는 이 실행의 토큰
+          # 로그인 대신 — 내 구독 계정의 토큰
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # gh 가 PR 을 열 때 쓰는 이 실행의 토큰
+          GH_TOKEN: ${{ github.token }}
         run: uv run python daily.py

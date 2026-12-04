@@ -1,7 +1,7 @@
 # projects/blog — 매일 아침 AI 기업 소식 블로그
 
 프로젝트 1 블로그를 매일 아침 저절로 실행하게 하는 상태입니다. GitHub Actions 의 workflow 가 매일 한국 시간 07:00 에 `daily.py` 를 부르고, `daily.py` 는 그날 이미 실행했는지 본 뒤 runner 로 수집 → 세기 → 작성 → 검사 → 승인을 실행합니다. 실행마다 무엇이 언제 어떻게 끝났는지 운영 기록 `runs/<날짜>/log.jsonl` 에 남깁니다. PR 을 읽고 합치는 일은 내가 GitHub 에서 합니다.
-작업은 저장소 안의 `projects/blog` 한 폴더에서 이어 합니다. `reference/09` … `reference/12` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 강사 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
+작업은 저장소 안의 `projects/blog` 한 폴더에서 이어 합니다. `reference/09` … `reference/12` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 실습 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -27,7 +27,7 @@
 
 ## 이 차시 파일 가져오기
 
-작업은 앞 차시와 같은 `projects/blog` 에서 이어 합니다. 이번 차시에 더해지거나 바뀐 강사 파일만 `reference/12` 에서 가져옵니다.
+작업은 앞 차시와 같은 `projects/blog` 에서 이어 합니다. 이번 차시에 더해지거나 바뀐 실습 파일만 `reference/12` 에서 가져옵니다.
 
 ```bash
 cd ~/harness-practice/projects/blog
@@ -35,9 +35,9 @@ uv run python ../../tools/advance.py blog 12
 uv sync
 ```
 
-`tools/advance.py` 는 파일마다 `+`(더함) · `~`(바꿈 — 내가 고치지 않은 강사 파일) · `=`(내가 고친 것 — 그대로 둠)를 찍습니다. 고치지 않은 `graph.yaml` · `.claude/settings.json` 은 이번 차시 판(`examples/`)으로 제자리에 놓으니, 따로 복사하지 않습니다.
-내가 고친 파일을 강사도 바꿨으면 `!` 로 차이를 보이고, 아무 파일도 바꾸지 않은 채 exit code 1 로 멈춥니다. 그때는 `reference/12/` 의 강사 판을 보고 필요한 것을 내 파일에 옮겨 적은 뒤, 내 것을 두려면 `--keep <파일>` 을 붙여 다시 실행합니다.
-앞 차시를 건너뛰었어도 같은 명령 하나로 그 사이 차시의 파일까지 가져옵니다. 가져온 것은 저장소 맨 위에서 `git add projects/blog` 로 커밋해 둡니다.
+`tools/advance.py` 는 파일마다 `+`(더함) · `~`(바꿈 — 내가 고치지 않은 실습 파일) · `=`(내가 고친 것 — 그대로 둠)를 찍습니다. 고치지 않은 `graph.yaml` · `.claude/settings.json` 은 이번 차시 실습 파일(`examples/`)으로 제자리에 놓으니, 따로 복사하지 않습니다.
+내가 고친 파일을 강사도 바꿨으면 `!` 로 차이를 보이고, 아무 파일도 바꾸지 않은 채 exit code 1 로 멈춥니다. 그때는 `reference/12/` 의 실습 파일을 보고 필요한 것을 내 파일에 옮겨 적은 뒤, 내 것을 두려면 `--keep <파일>` 을 붙여 다시 실행합니다.
+앞 차시를 건너뛰었어도 같은 명령 하나로 그 사이 차시의 파일까지 가져옵니다. 가져온 것은 `projects/blog` 에서 `git add .` 로 올리고, `git diff --cached --name-only` 로 들어갈 파일을 확인한 뒤 커밋해 둡니다.
 
 ## 실행
 
@@ -65,13 +65,14 @@ uv run python daily.py                                     # 같은 날 한 번 
 ```bash
 cd ~/harness-practice
 mkdir -p .github/workflows
-cp projects/blog/examples/daily.yml .github/workflows/blog-daily.yml
+cp -i projects/blog/examples/daily.yml .github/workflows/blog-daily.yml   # 같은 이름의 파일이 이미 있으면 덮어쓰기 전에 묻는다
 git add .github/workflows/blog-daily.yml
+git diff --cached --name-only      # blog-daily.yml 하나인지 확인
 git commit -m "블로그 매일 실행"
 git push
 ```
 
-5. `gh workflow list --repo <아이디>/harness-practice` 로 `blog-daily` 가 `active` 인지 본다(올린 직후에는 몇십 초 뒤에 보인다). 꺼져 있거나 Actions 탭에 켜기 버튼이 보이면 그 버튼을 누르고 `gh workflow enable blog-daily.yml --repo <아이디>/harness-practice` 로 켠다. 이때부터 매일 UTC 22:00 에 실행된다
+5. `gh workflow list --all --repo <아이디>/harness-practice` 로 `blog-daily` 가 `active` 인지 본다(올린 직후에는 몇십 초 뒤에 보인다). 꺼져 있거나 Actions 탭에 켜기 버튼이 보이면 그 버튼을 누르고 `gh workflow enable blog-daily.yml --repo <아이디>/harness-practice` 로 켠다. 이때부터 매일 UTC 22:00 에 실행된다
 6. `gh workflow run blog-daily.yml --repo <아이디>/harness-practice` 로 손으로 한 번 실행하고, `gh run list --workflow blog-daily.yml --repo <아이디>/harness-practice` 로 결과를 본다
 
 멈추려면 `gh workflow disable blog-daily.yml --repo <아이디>/harness-practice` 를 실행합니다. 토큰은 Git 에 올리지 않습니다.

@@ -8,7 +8,7 @@
 4. `add` — 형식을 검사하고, 통과하면 content hash 와 함께 `ledger.xlsx` 에 한 줄 더합니다.
 
 `watch.py` 는 가계부에 기록한 뒤에 영수증을 `done/` 으로 옮깁니다(기록 → 표시). 그 사이에 멈춰도 다시 실행하면 `seen` 이 같은 파일을 알아채므로 같은 줄이 두 번 생기지 않습니다.
-작업은 저장소 안의 `projects/ledger` 한 폴더에서 이어 합니다. `reference/13` · `reference/14` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 강사 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
+작업은 저장소 안의 `projects/ledger` 한 폴더에서 이어 합니다. `reference/13` · `reference/14` 는 차시마다의 시작 상태라 보기만 합니다. 차시를 넘길 때는 `tools/advance.py` 가 그 차시에 더해지거나 바뀐 실습 파일만 가져오고, 내가 고친 파일은 덮어쓰지 않습니다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -30,7 +30,7 @@
 
 ## 이 차시 파일 가져오기
 
-작업은 앞 차시와 같은 `projects/ledger` 에서 이어 합니다. 이번 차시에 더해지거나 바뀐 강사 파일만 `reference/14` 에서 가져옵니다.
+작업은 앞 차시와 같은 `projects/ledger` 에서 이어 합니다. 이번 차시에 더해지거나 바뀐 실습 파일만 `reference/14` 에서 가져옵니다.
 
 ```bash
 cd ~/harness-practice/projects/ledger
@@ -38,8 +38,8 @@ uv run python ../../tools/advance.py ledger 14
 uv sync
 ```
 
-`tools/advance.py` 는 파일마다 `+`(더함) · `~`(바꿈 — 내가 고치지 않은 강사 파일) · `=`(내가 고친 것 — 그대로 둠)를 찍습니다. 고치지 않은 `graph.yaml` 은 이번 차시 판(`examples/graph.yaml`)으로 제자리에 놓습니다. 고쳐 둔 `.claude/skills/ledger-rules/SKILL.md` 와 가계부 `ledger.xlsx` 는 건드리지 않습니다.
-내가 고친 파일을 강사도 바꿨으면 `!` 로 차이를 보이고, 아무 파일도 바꾸지 않은 채 exit code 1 로 멈춥니다. 그때는 `reference/14/` 의 강사 판을 보고 필요한 것을 내 파일에 옮겨 적은 뒤, 내 것을 두려면 `--keep <파일>` 을 붙여 다시 실행합니다.
+`tools/advance.py` 는 파일마다 `+`(더함) · `~`(바꿈 — 내가 고치지 않은 실습 파일) · `=`(내가 고친 것 — 그대로 둠)를 찍습니다. 고치지 않은 `graph.yaml` 은 이번 차시 실습 파일(`examples/graph.yaml`)으로 제자리에 놓습니다. 고쳐 둔 `.claude/skills/ledger-rules/SKILL.md` 와 가계부 `ledger.xlsx` 는 건드리지 않습니다.
+내가 고친 파일을 강사도 바꿨으면 `!` 로 차이를 보이고, 아무 파일도 바꾸지 않은 채 exit code 1 로 멈춥니다. 그때는 `reference/14/` 의 실습 파일을 보고 필요한 것을 내 파일에 옮겨 적은 뒤, 내 것을 두려면 `--keep <파일>` 을 붙여 다시 실행합니다.
 앞 차시를 건너뛰었어도 같은 명령 하나로 그 사이 차시의 파일까지 가져옵니다. 가져온 것은 저장소 맨 위에서 `git add projects/ledger` 로 커밋해 둡니다.
 
 `.claude/skills/ledger-rules/SKILL.md` 가 아직 없으면(앞 차시의 시작하기를 하지 않았으면) `mkdir -p .claude/skills/ledger-rules` 와 `cp examples/SKILL.md .claude/skills/ledger-rules/SKILL.md` 를 먼저 실행합니다.
