@@ -11,7 +11,7 @@
 5. needs_approval 을 찍고 exit code 3 — runner 가 human queue 에 남기고 멈춘다
 게시는 이 단계가 하지 않는다. 내가 PR 을 읽고 합치면 GitHub Pages 가 main 의 docs/ 를 올린다.
 exit code — 3: 사람 차례(PR 을 열었다 · 열지 못했다)
-1 보다 먼저 gh · origin · 지금 branch(main) · 미리 staged 된 파일을 보고, 어긋나면 아무것도 바꾸지 않고 3
+게시용 글과 docs/ 를 만들기 전에 gh · origin · main · staged 파일과 스크립트 위치를 확인한다. pr-body.md 는 먼저 쓴다.
 """
 import re
 import shutil
@@ -57,7 +57,7 @@ def own_repo():
 
 
 def check():
-    """아무것도 바꾸기 전에 본다 — 하나라도 어긋나면 이유를 담아 멈춘다. 저장소 맨 위 폴더를 돌려준다."""
+    """게시용 글과 docs/ 를 만들기 전에 확인하고, 저장소 최상위 폴더를 돌려준다."""
     if shutil.which("gh") is None:
         raise RuntimeError("gh 가 없습니다 — GitHub CLI 를 설치하고 gh auth login 으로 로그인합니다")
     root = Path(run("git", "rev-parse", "--show-toplevel")).resolve()
@@ -81,10 +81,10 @@ def main(draft_path):
     BODY.write_text(
         "블로그 검사(구조 · 출처와 기간 · 원문 대조 · 형식 · 근거)를 통과한 초안입니다.\n\n"
         "검사가 보지 않은 것 — 합치기 전에 사람이 봅니다\n"
-        "- 주장과 인용이 같은 뜻인가\n- 뺀 소식이 맞게 빠졌는가\n- 원문 자체가 사실인가\n\n"
+        "- 인용이 주장을 뒷받침하는가?\n- 소식을 뺀 이유가 타당한가?\n- 공식 발표에는 어떻게 적혀 있나?\n\n"
         f"## 주장 목록\n\n{claims}\n\n## 뺀 소식\n\n{left}\n", encoding="utf-8")
     try:
-        root = check()                             # 실패하면 아무것도 바꾸지 않고 3
+        root = check()                             # 게시용 글과 docs/ 를 만들기 전에 확인
         repo = own_repo()
         (BLOG / "posts").mkdir(exist_ok=True)
         (BLOG / "posts" / f"{today}.md").write_text(post, encoding="utf-8")
