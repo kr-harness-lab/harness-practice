@@ -1,4 +1,4 @@
-이 저장소는 Google · Anthropic · OpenAI 소식을 매일 아침 올리는 블로그입니다.
+이 저장소는 매일 아침 Google · Anthropic · OpenAI 의 새 글을 확인하고, 검토를 마친 글을 게시하는 블로그입니다.
 
 ## 독자
 
